@@ -1,6 +1,6 @@
 # 08. DDIC & CDS / RAP (SAP BTP)
 
-ABAP�� 데이터 정의 계층을 정리합니다.
+ABAP의 데이터 정의 계층을 정리합니다.
 전통적 DDIC(Data Dictionary)부터 SAP BTP에서 쓰는 CDS View 3계층과 RAP 구조,
 그리고 Fiori 연동까지 다룹니다.
 
@@ -47,22 +47,32 @@ Metadata Extension  ← UI 표현 정보 분리 (@UI 어노테이션)        →
 | **Metadata Extension** | "화면에 어떻게 보일지"(@UI)를 분리 | `zc_travel_metadata.cds` |
 
 ### 왜 3계층으로 나누는가
-- **역할 분리**: 데이터 모델 / 공개 범위 / UI 표현을 각각 분리해 유지보수성↑
+- **역할 분리**: 데이터 모델 / 공개 범위 / UI 표현을 각각 분리해 유지보수성 향상
 - **재사용성**: Interface View 하나를 여러 앱·OData 서비스·분석이 공유
+- Interface View(ZI_)는 DB 구조 변경 시에만, Projection View(ZC_)는 UI 목적 변경 시에만,
+  Metadata Extension은 화면 레이아웃 변경 시에만 수정 → 영향 범위 최소화
 
 ---
 
 ## 3) Metadata Extension 어노테이션
 
-Fiori Elements **List Report**의 컬럼·필터를 어노테이션으로 지정합니다.
+Fiori Elements의 **List Report**(목록 화면)와 **Object Page**(상세 화면)를 어노테이션으로 구성합니다.
 
 | 어노테이션 | 역할 |
 |------------|------|
 | `@UI.lineItem` | List Report 테이블 **컬럼**으로 표시 |
 | `@UI.selectionField` | 상단 **필터 바**에 검색 조건으로 표시 |
+| `@UI.dataPoint` | Object Page **헤더**에 핵심 값 표시 |
+| `@UI.facet` | Object Page **섹션/그룹** 구성 (헤더·폼·테이블) |
+| `@UI.fieldGroup` | 폼 안의 **필드 그룹** 묶음 |
+| `@UI.identification` | 폼에 표시할 **식별 필드** |
+| `criticality` | 상태값에 따라 **색상 자동 지정** (1빨강·2노랑·3초록) |
 | `position` | 표시 순서 (작을수록 왼쪽/위) |
 
-> 데이터 모델(Interface/Projection)과 화면 표현(@UI)을 **분리**하는 것이 핵심입니다.
+> 같은 필드에 여러 어노테이션을 동시에 붙일 수 있습니다.
+> 예: `AgencyID`에 `@UI.lineItem`(컬럼) + `@UI.selectionField`(필터)를 함께 적용.
+> `@UI.facet`의 `targetQualifier`와 `@UI.dataPoint`/`@UI.fieldGroup`의 `qualifier`가
+> 정확히 일치해야 연결됩니다.
 
 ---
 
@@ -85,6 +95,11 @@ ERP 연구회 2026-1에서 SAP BTP 환경을 직접 다뤘습니다.
 ## 예제 파일
 - [`zi_travel.cds`](./zi_travel.cds) — Interface View
 - [`zc_travel.cds`](./zc_travel.cds) — Projection View
-- [`zc_travel_metadata.cds`](./zc_travel_metadata.cds) — Metadata Extension
+- [`zc_travel_metadata.cds`](./zc_travel_metadata.cds) — Metadata Extension (List Report + Object Page)
+
+## 더 읽기
+- 개념 정리: [`docs/cloud_abap_rap_notes.md`](../../docs/cloud_abap_rap_notes.md)
+  — Cloud ABAP, Code Push Down, CDS 3계층, RAP 8단계, OData, 선언적 UI
 
 > 기준: ERP 연구회 2026-1 5주차(List Report Annotation) / 6주차(RAP·BAS 복습)
+> SAP 공식 RAP(Travel) 튜토리얼 실습 정리.

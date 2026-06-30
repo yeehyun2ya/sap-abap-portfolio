@@ -46,9 +46,10 @@
 | 05 | [src/05_modularization](./src/05_modularization) | 모듈화 | `INCLUDE` · `FORM`(Subroutine) · Function Module |
 | 06 | [src/06_alv_report](./src/06_alv_report) | ALV 리포트 | `CL_GUI_ALV_GRID` · Field Catalog · 신호등 |
 | 08 | [src/08_ddic_cds_rap](./src/08_ddic_cds_rap) | DDIC & CDS / RAP | Data Dictionary · CDS 3계층 · Metadata Extension · BTP/Fiori |
-| — | [docs/](./docs) | SAP 모듈 개념 | FI(재무회계) · CO(관리회계) 업무 정리 |
+| — | [docs/sap_modules_fi_co.md](./docs/sap_modules_fi_co.md) | SAP 모듈 개념 | FI(재무회계) · CO(관리회계) 업무 정리 |
+| — | [docs/cloud_abap_rap_notes.md](./docs/cloud_abap_rap_notes.md) | Cloud ABAP & RAP | Code Push Down · CDS 3계층 · RAP 8단계 · OData · 선언적 UI |
 
-> 01~08은 ABAP **개발** 역량, `docs/`는 SAP **업무 모듈** 이해를 정리한 부록입니다.
+> 01~08은 ABAP **개발** 역량, `docs/`는 SAP **업무·아키텍처 이해**를 정리한 부록입니다.
 
 ---
 
@@ -85,7 +86,8 @@ sap-abap-portfolio/
 ├── .abapgit.xml                 # abapGit 설정 (PREFIX folder logic)
 ├── package.devc.xml             # 패키지 메타
 ├── docs/
-│   └── sap_modules_fi_co.md     # FI/CO 업무 개념 정리
+│   ├── sap_modules_fi_co.md     # FI/CO 업무 개념 정리
+│   └── cloud_abap_rap_notes.md  # Cloud ABAP & RAP 개념 정리
 └── src/
     ├── 01_basics/
     ├── 02_internal_tables/
