@@ -45,7 +45,7 @@
 | 04 | [src/04_selection_screen](./src/04_selection_screen) | 선택 화면 | `PARAMETERS` · `SELECT-OPTIONS` · `INITIALIZATION` |
 | 05 | [src/05_modularization](./src/05_modularization) | 모듈화 | `INCLUDE` · `FORM`(Subroutine) · Function Module |
 | 06 | [src/06_alv_report](./src/06_alv_report) | ALV 리포트 | `CL_GUI_ALV_GRID` · Field Catalog · 신호등 |
-| 08 | [src/08_ddic_cds](./src/08_ddic_cds) | DDIC & CDS | Data Dictionary · CDS 3계층 · Metadata Extension |
+| 08 | [src/08_ddic_cds_rap](./src/08_ddic_cds_rap) | DDIC & CDS / RAP | Data Dictionary · CDS 3계층 · Metadata Extension · BTP/Fiori |
 | — | [docs/](./docs) | SAP 모듈 개념 | FI(재무회계) · CO(관리회계) 업무 정리 |
 
 > 01~08은 ABAP **개발** 역량, `docs/`는 SAP **업무 모듈** 이해를 정리한 부록입니다.
@@ -93,7 +93,7 @@ sap-abap-portfolio/
     ├── 04_selection_screen/
     ├── 05_modularization/
     ├── 06_alv_report/
-    └── 08_ddic_cds/
+    └── 08_ddic_cds_rap/
 ```
 
 각 프로그램은 `*.prog.abap`(소스)과 `*.prog.xml`(abapGit 메타) 한 쌍으로 구성됩니다.
